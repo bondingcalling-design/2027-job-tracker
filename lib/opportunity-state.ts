@@ -33,6 +33,15 @@ export function normalizeCompanyName(company: string) {
     .replace(/[^a-z0-9\u3400-\u9fff]/g, '');
   // 已确认的同一招聘品牌/经营主体别名，避免用户手动记录与新种子重复；不按集团名称泛合并子公司。
   const aliases: Record<string, string> = {
+    虾皮: 'shopee',
+    深圳虾皮信息科技: 'shopee',
+    施耐德: '施耐德电气',
+    schneiderelectric: '施耐德电气',
+    双鹿电池: '宁波金山双鹿电池',
+    sonluk: '宁波金山双鹿电池',
+    中宏人寿: '中宏保险',
+    中宏人寿保险: '中宏保险',
+    manulifesinochem: '中宏保险',
     obsbot: 'obsbot寻影',
     寻影: 'obsbot寻影',
     睿魔智能科技: 'obsbot寻影',

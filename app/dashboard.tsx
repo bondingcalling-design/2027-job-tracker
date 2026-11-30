@@ -653,6 +653,9 @@ export default function Dashboard() {
               当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-11-30，各岗位详情注明核验日期。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
+              外企本轮新增深圳虾皮核心系统产品、上海施耐德 AI 应用顾问和宁波双鹿 AI 数字管理。上海中宏 AI &amp; Data 管培作为备选，<a className="underline underline-offset-2" href="https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Shanghai/XMLNAME-2027-NEXT-Program-AI---Data--_JR26101054" target="_blank" rel="noreferrer">12月1日截止</a>。
+            </p>
+            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               四川优先看成都云筑供采平台产品、顺丰科技 AI 产品和思特奇本科 AI 产品（00157130）。新增寻影成都软件产品，发正式 Offer 后需提前实习至少两个月。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">

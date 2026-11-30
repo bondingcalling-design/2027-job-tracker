@@ -76,6 +76,30 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'shopee-insurance-core-product-2027': {
+    eligible: true,
+    reason: '深圳 2027 届正式校招产品岗，计算机本科优先，负责复杂业务系统与多方接口设计。英语是硬条件。',
+    salaryKind: '招聘转载参考',
+    salarySourceUrl: 'https://www.zhipin.com/zhaopin/3d6367c51f01c3d31HN-09u7EQ~~/',
+    salarySourceLabel: '深圳同名社招 15–25K/月 × 15 薪参考，2027 校招单岗未公开',
+  },
+  'schneider-industrial-ai-consultant-2027': {
+    eligible: true,
+    reason: '上海 2027 星熠单岗，工业软件需求、AI 智能体集成与生态协作和现有经历贴合。',
+    salaryKind: '未公开',
+    exceptionReason: '能源科技外企岗位，匹配工业软件与 AI 应用两段经历，职责含技术售前和集成，正式薪资及出差待确认。',
+  },
+  'sonluk-ai-digital-trainee-2027': {
+    eligible: true,
+    reason: '宁波 2027 本科 AI 数字管理方向，做制造企业 AI 工具业务应用，可直接走企业招聘邮箱。',
+    salaryKind: '未公开',
+    exceptionReason: '港资控股制造企业的 AI 数字化方向，校招公告列住宿、餐食和班车，单岗薪资与培养后的职责待确认。',
+  },
+  'manulife-next-ai-data-2027': {
+    eligible: true,
+    reason: '上海总部业务需求与 AI 应用管培岗，计算机本科优先，建模要求较高，列为备选。',
+    salaryKind: '未公开',
+  },
   'obsbot-software-product-chengdu-2027': {
     eligible: true,
     reason: '成都本科软件产品岗，负责智能影像软件规划、用户需求和迭代。正式 Offer 后需提前实习至少两个月，薪资仅有往届相近方向参考。',
