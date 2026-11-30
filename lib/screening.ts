@@ -76,6 +76,13 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'obsbot-software-product-chengdu-2027': {
+    eligible: true,
+    reason: '成都本科软件产品岗，负责智能影像软件规划、用户需求和迭代。正式 Offer 后需提前实习至少两个月，薪资仅有往届相近方向参考。',
+    salaryKind: '往届参考', monthlyMin: 12000,
+    salarySourceUrl: 'https://www.shushuqiuzhi.com/article/207784',
+    salarySourceLabel: '2026 届寻影软件产品经理商业化方向 12–15K/月，本届单岗未公布',
+  },
   'guming-it-product-2027': {
     eligible: true,
     reason: '杭州普通 IT 产品管培岗，计算机本科适配，岗位包含供销仓配、IoT 需求和 AI 产品验证。',
@@ -379,10 +386,10 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'yzw-procurement-product-trainee-2027': {
     eligible: true,
-    reason: '中国建筑下属云筑国聘2027供采平台产品岗接受本科及互联网相关专业，成都明确，需求/流程/产品设计贴近B端经验',
+    reason: '成都云筑供采平台产品岗贴近B端需求分析。同公司新开放的智能运营管培生接受计算机本科，做智能客服Prompt与效果评估，作为同条备选。',
     salaryKind: '未公开',
-    salarySourceUrl: 'https://www.iguopin.com/job/detail?id=217167390272652273',
-    salarySourceLabel: '用人单位国聘单岗薪资未公开；不以本届管培生合并条目10–15K视作供采平台岗位承诺',
+    salarySourceUrl: 'https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=5B6E7424BB1218A4E0653A68DD0E9B18',
+    salarySourceLabel: '浙大就业网雇主同届简章综合登记12K/月以上，两岗定薪待核',
   },
   'crdigital-data-ai-product-2027': {
     eligible: true,
@@ -742,11 +749,11 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'sf-tech-product-data-2027': {
     eligible: true,
-    reason: '顺丰科技官方产品经理/数据产品经理均开放本科，企业物流与AI数据平台方向，公告标注2万元以上',
+    reason: '同届AI应用产品经理单岗列成都、本科、计算机优先，工作覆盖PRD与RAG效果评测。雇主简章综合标注20K/月以上，单岗待核。',
     salaryKind: '本届公开', monthlyMin: 20000,
     salarySourceUrl: 'https://career.nankai.edu.cn/correcruit/content/id/119482.html',
-    salarySourceLabel: '顺丰科技2027届秋季校园招聘公告（标注20000元以上）',
-    exceptionReason: 'B端数据产品高薪破格项：产业科技而非互联网超大厂，但业务节奏可能偏快；优先产品/数据产品，确认固定薪资和驻场比例',
+    salarySourceLabel: '顺丰科技2027届秋招简章综合登记20K以上，成都单岗待核',
+    exceptionReason: '先在官网确认成都名额和固定月薪，集团综评与单岗笔试以雇主通知为准。',
   },
   'bankcomm-fintech-2027': {
     eligible: false,
@@ -937,7 +944,7 @@ export const screeningReviews: Record<string, ScreeningReview> = {
     salarySourceLabel: '2027产品经理同岗转载，非官网报价',
   },
   'sitech-ai-product-2027': {
-    eligible: false, reason: '有2027产品生态招聘及往届成都11–17K参考，但尚未核实具体AI产品岗的本科学历条件；已有准备继续保留',
+    eligible: true, reason: '成都单岗00157130明确接受计算机相关本科，职责覆盖AI原生产品需求、原型、验收与迭代。月薪下限采用往届成都产品岗参考。',
     salaryKind: '往届参考', monthlyMin: 11000,
     salarySourceUrl: 'https://m.zhipin.com/zhaopin/b3ce09c8e956c20c0nB_0tu5Ew~~/',
     salarySourceLabel: '2026届成都产品经理招聘参考（非2027承诺）',

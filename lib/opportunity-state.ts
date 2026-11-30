@@ -33,6 +33,10 @@ export function normalizeCompanyName(company: string) {
     .replace(/[^a-z0-9\u3400-\u9fff]/g, '');
   // 已确认的同一招聘品牌/经营主体别名，避免用户手动记录与新种子重复；不按集团名称泛合并子公司。
   const aliases: Record<string, string> = {
+    obsbot: 'obsbot寻影',
+    寻影: 'obsbot寻影',
+    睿魔智能科技: 'obsbot寻影',
+    睿魔智能: 'obsbot寻影',
     浙江古茗科技: '古茗',
     古茗科技集团: '古茗',
     古茗科技: '古茗',

@@ -650,19 +650,19 @@ export default function Dashboard() {
               央国企约 12 万年包及较好福利可放宽岗位匹配度。高福利例外须注明薪资未知与风险。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-11-25，各岗位详情注明核验日期。
+              当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-11-30，各岗位详情注明核验日期。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              本轮新增杭州古茗 IT 产品、深圳水滴 AI 产品、杭州三花控股产品管理。成都可看差旅壹号 B 端产品与海艺 AI 产品。国家数据集团数据产品经理 11月30日17:00 截止。
+              四川优先看成都云筑供采平台产品、顺丰科技 AI 产品和思特奇本科 AI 产品（00157130）。新增寻影成都软件产品，发正式 Offer 后需提前实习至少两个月。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               <a className="underline underline-offset-2" href="https://thunisoft.zhiye.com/campus/detail?jobAdId=ffc4fad8-e2b0-4c0c-9e7e-a1dbcae98109" target="_blank" rel="noreferrer">华宇软件成都 AI 产品经理</a>接受本科，单岗薪资待核。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              <a className="underline underline-offset-2" href="https://www.iguopin.com/job/detail?id=215584477206808140" target="_blank" rel="noreferrer">绿盟科技软件产品经理</a>于 11月27日 00:00 截止。职位列成都可选、北京优先，成都名额和薪资待核。
+              云筑新增<a className="underline underline-offset-2" href="https://www.iguopin.com/job/detail?id=228658719657823954" target="_blank" rel="noreferrer">成都智能运营管培生</a>，计算机本科优先，做智能客服提示词、意图配置和效果评估。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              <a className="underline underline-offset-2" href="https://wecruit.hotjob.cn/SU6491506a2f9d24316e91b81b/mc/detail?distance=0&amp;postId=6a8a7a4f1ad6db7cf833b657&amp;recruitType=campus" target="_blank" rel="noreferrer">TCL实业空调事业部</a> 另有广州／中山AI智能产品经理，物联网本科可报，偏智能家居，薪资待核。
+              <a className="underline underline-offset-2" href="https://www.sony.com.cn/content/sonyportal_hr/Campus_Recruitment.html" target="_blank" rel="noreferrer">索尼中国校招</a>复核至 11月30日，上海总部市场企划本批已截止，成都未查到可确认开放的本科产品校招岗。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               成都备选<a className="underline underline-offset-2" href="https://www.zhipin.com/job_detail/a8cae96a2debf1910nxy2tS0EFZY.html" target="_blank" rel="noreferrer">知道创宇 2027 届产品经理</a>标注本科、12–20K/月，需提前每周全职实习，正式录用条件与具体业务待确认。
