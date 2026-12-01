@@ -33,6 +33,13 @@ export function normalizeCompanyName(company: string) {
     .replace(/[^a-z0-9\u3400-\u9fff]/g, '');
   // 已确认的同一招聘品牌/经营主体别名，避免用户手动记录与新种子重复；不按集团名称泛合并子公司。
   const aliases: Record<string, string> = {
+    aiadigital: '友邦资讯科技',
+    友邦资讯科技广州: '友邦资讯科技',
+    友邦保险数字科技中心: '友邦资讯科技',
+    惠州市德赛西威汽车电子: '德赛西威',
+    desaysv: '德赛西威',
+    银联: '中国银联',
+    unionpay: '中国银联',
     虾皮: 'shopee',
     深圳虾皮信息科技: 'shopee',
     施耐德: '施耐德电气',

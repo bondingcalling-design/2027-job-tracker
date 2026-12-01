@@ -6,6 +6,8 @@ export type ScreeningReview = {
   salarySourceUrl?: string;
   salarySourceLabel?: string;
   exceptionReason?: string;
+  // Also track a different opening on the same employer card.
+  relatedRole?: { title: string; applyUrl: string; note: string };
 };
 
 // 城市边界独立于岗位质量：不去北京、西安；其他小城市若没有明确的目标城市工作地，先不占待投递列表。
@@ -76,6 +78,23 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'aia-digital-ai-product-2027': {
+    eligible: true,
+    reason: '外企 2027 届本科校招，设有 AI 产品设计与需求管理方向。成都在本批招聘城市内，具体名额待网申确认。',
+    salaryKind: '未公开',
+  },
+  'desay-sv-product-chengdu-2027': {
+    eligible: true,
+    reason: '成都正式校招，AI 产品方向做智能体产品需求和迭代，接受计算机本科，英语六级是硬条件。',
+    salaryKind: '本届公开',
+    salarySourceUrl: 'https://gdjy.hfut.edu.cn/detail/online?id=3575857',
+    salarySourceLabel: '德赛西威同届惠州产品项目类 10–15K/月及福利，成都单岗未公开',
+  },
+  'unionpay-shanghai-business-product-2027': {
+    eligible: true,
+    reason: '上海总公司招 13 人，计算机本科可报，包含支付产品策划与业务分析。公告正文写明 12月16日24:00 截止。',
+    salaryKind: '未公开',
+  },
   'shopee-insurance-core-product-2027': {
     eligible: true,
     reason: '深圳 2027 届正式校招产品岗，计算机本科优先，负责复杂业务系统与多方接口设计。英语是硬条件。',
@@ -156,6 +175,11 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'tongcheng-b2b-commercial-product-suzhou-2027': {
     eligible: true,
+    relatedRole: {
+      title: '成都 · 技术产品经理（中后台与 AI 知识工程，2027 届）',
+      applyUrl: 'https://mhr.ly.com/recruit/schoolPortal/',
+      note: '11月30日补招公告再次列出成都正式岗。做国际机票中后台的流程规则、PRD、AI 问答与知识检索，理工本科优先，要求 SQL 和 Python 基础。成都薪资和正式截止待核。官网搜「中后台与AI知识工程」，选正式岗。',
+    },
     reason: '苏州本科中后台岗，覆盖商户工具和 AI 应用。苏州同届相近产品岗公开月薪下限超过 10K，此岗实际薪资待确认。',
     salaryKind: '招聘转载参考', monthlyMin: 14000,
     salarySourceUrl: 'https://www.nowcoder.com/jobs/detail/470611',
@@ -647,11 +671,11 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'ztccloud-b2b-product-2027': {
     eligible: true,
-    reason: '官方2027 B端产品经理，本科开放，职责含需求、原型、产品逻辑与UAT，12月31日截止',
+    reason: '官网确认成都可选，接受本科；做财务云需求、原型和 AI 辅助应用构建，12月31日截止。',
     salaryKind: '招聘转载参考', monthlyMin: 10000,
     salarySourceUrl: 'https://cn.linkedin.com/jobs/view/%E6%95%99%E8%82%B2%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86-at-%E4%B8%AD%E5%85%B4%E6%96%B0%E4%BA%91-4417989844',
     salarySourceLabel: '中兴新云当前初级产品经理10–14K参考，非本届校招承诺',
-    exceptionReason: '高匹配B端产品岗：需要中短期出差，面试时确认客户现场频率与产品工作占比',
+    exceptionReason: '成都 B 端 AI 产品，单岗薪资未公开，需确认成都正式定薪与 AI 辅助编码的实际工作占比。',
   },
   'seichitech-product-information-2027': {
     eligible: true,

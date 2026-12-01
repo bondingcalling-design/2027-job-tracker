@@ -326,6 +326,7 @@ export default function Dashboard() {
           item.city,
           item.notes,
           item.fitReason,
+          screeningReviews[item.id]?.relatedRole?.title,
           ...item.tracks,
         ]
           .join(' ')
@@ -650,10 +651,10 @@ export default function Dashboard() {
               央国企约 12 万年包及较好福利可放宽岗位匹配度。高福利例外须注明薪资未知与风险。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-11-30，各岗位详情注明核验日期。
+              当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-12-01，各岗位详情注明核验日期。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              外企本轮新增深圳虾皮核心系统产品、上海施耐德 AI 应用顾问和宁波双鹿 AI 数字管理。上海中宏 AI &amp; Data 管培作为备选，<a className="underline underline-offset-2" href="https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Shanghai/XMLNAME-2027-NEXT-Program-AI---Data--_JR26101054" target="_blank" rel="noreferrer">12月1日截止</a>。
+              本轮成都优先看同程中后台与 AI 知识工程、友邦 AI 产品设计与需求管理、德赛西威 AI 产品。中国银联上海总公司业务与产品类 12月16日24:00 截止。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               四川优先看成都云筑供采平台产品、顺丰科技 AI 产品和思特奇本科 AI 产品（00157130）。新增寻影成都软件产品，发正式 Offer 后需提前实习至少两个月。
@@ -1528,6 +1529,21 @@ function ScreeningNote({ item }: { item: Opportunity }) {
   const preferredCityNote = getPreferredCityNote(item.city);
   return (
     <div className="mt-2 min-w-0 space-y-1 whitespace-normal break-words text-xs leading-5 text-muted-foreground">
+      {review.relatedRole ? (
+        <div>
+          <a
+            className="inline-flex items-center gap-1 text-primary hover:underline"
+            href={review.relatedRole.applyUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {review.relatedRole.title}
+            <ArrowUpRight className="size-3" />
+          </a>
+          <p>{review.relatedRole.note}</p>
+        </div>
+      ) : null}
       {review.exceptionReason ? (
         <p className="text-orange-700">破格推荐：{review.exceptionReason}</p>
       ) : null}

@@ -489,7 +489,7 @@ test('October 19 SOE additions use verified undergraduate roles and do not inven
 
 test('recommendations exclude internet megafirms; adjacent roles require an explicit exception; private floor is 10K', () => {
   const selected = visible(initial());
-  assert.equal(selected.length, 93);
+  assert.equal(selected.length, 96);
   const internetMegafirms = /字节|美团|拼多多|腾讯|百度|阿里巴巴/;
   for (const item of selected) {
     assert.doesNotMatch(item.company, internetMegafirms);
@@ -843,7 +843,7 @@ test('October 9 batch retains eight routes after subsequent bank and location au
     assert.match(item.degreeGate, /本科/);
     assert.ok(new URL(item.applyUrl));
     assert.ok(new URL(item.sourceUrl));
-    assert.match(item.verifiedAt, /^2026-(10-(09|12|27)|11-(02|25))$/);
+    assert.match(item.verifiedAt, /^2026-(10-(09|12|27)|11-(02|25)|12-01)$/);
     assert.equal(companies.has(item.company), false, item.company);
     companies.add(item.company);
   }
