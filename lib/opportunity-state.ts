@@ -33,6 +33,11 @@ export function normalizeCompanyName(company: string) {
     .replace(/[^a-z0-9\u3400-\u9fff]/g, '');
   // 已确认的同一招聘品牌/经营主体别名，避免用户手动记录与新种子重复；不按集团名称泛合并子公司。
   const aliases: Record<string, string> = {
+    afari: '千里科技',
+    千里智驾: '千里科技',
+    千里智驾科技: '千里科技',
+    重庆千里智驾科技: '千里科技',
+    重庆千里科技: '千里科技',
     aiadigital: '友邦资讯科技',
     友邦资讯科技广州: '友邦资讯科技',
     友邦保险数字科技中心: '友邦资讯科技',

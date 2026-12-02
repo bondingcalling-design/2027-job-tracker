@@ -651,19 +651,19 @@ export default function Dashboard() {
               央国企约 12 万年包及较好福利可放宽岗位匹配度。高福利例外须注明薪资未知与风险。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-12-01，各岗位详情注明核验日期。
+              当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-12-02，各岗位详情注明核验日期。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              本轮成都优先看同程中后台与 AI 知识工程、友邦 AI 产品设计与需求管理、德赛西威 AI 产品。中国银联上海总公司业务与产品类 12月16日24:00 截止。
+              成都智能硬件软件产品优先看千里智驾的无人车场站 Agent 产品和寻影的智能影像软件产品。成都 B 端方向可看云筑 AI 产品、北森软件产品。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              四川优先看成都云筑供采平台产品、顺丰科技 AI 产品和思特奇本科 AI 产品（00157130）。新增寻影成都软件产品，发正式 Offer 后需提前实习至少两个月。
+              寻影成都软件产品岗先发正式 Offer，再提前实习至少两个月；北森成都软件产品岗公开区间为 14–20K/月 × 14 薪。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               <a className="underline underline-offset-2" href="https://thunisoft.zhiye.com/campus/detail?jobAdId=ffc4fad8-e2b0-4c0c-9e7e-a1dbcae98109" target="_blank" rel="noreferrer">华宇软件成都 AI 产品经理</a>接受本科，单岗薪资待核。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              云筑新增<a className="underline underline-offset-2" href="https://www.iguopin.com/job/detail?id=228658719657823954" target="_blank" rel="noreferrer">成都智能运营管培生</a>，计算机本科优先，做智能客服提示词、意图配置和效果评估。
+              展开云筑原有卡片，可直达<a className="underline underline-offset-2" href="https://www.iguopin.com/job/detail?id=218787457573847360" target="_blank" rel="noreferrer">成都 AI 产品经理管培生</a>。岗位做企业 AI 功能设计和效果评估，接受计算机本科。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               <a className="underline underline-offset-2" href="https://www.sony.com.cn/content/sonyportal_hr/Campus_Recruitment.html" target="_blank" rel="noreferrer">索尼中国校招</a>复核至 11月30日，上海总部市场企划本批已截止，成都未查到可确认开放的本科产品校招岗。

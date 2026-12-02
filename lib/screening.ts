@@ -78,6 +78,13 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'qianli-robotaxi-agent-product-chengdu-2027': {
+    eligible: true,
+    reason: '成都单岗主要做车队场站软件产品定义与设备联动，本科不限专业，Agent 及真实硬件实践有明示要求。',
+    salaryKind: '未公开',
+    salarySourceUrl: 'https://www.scfai.edu.cn/xsc/info/1015/21052.htm',
+    salarySourceLabel: '四川美院刊登的千里智驾本届雇主简章与福利，未列成都单岗薪资',
+  },
   'aia-digital-ai-product-2027': {
     eligible: true,
     reason: '外企 2027 届本科校招，设有 AI 产品设计与需求管理方向。成都在本批招聘城市内，具体名额待网申确认。',
@@ -434,10 +441,15 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'yzw-procurement-product-trainee-2027': {
     eligible: true,
-    reason: '成都云筑供采平台产品岗贴近B端需求分析。同公司新开放的智能运营管培生接受计算机本科，做智能客服Prompt与效果评估，作为同条备选。',
+    reason: '成都云筑供采平台做 B 端需求与产品设计。同公司还有 AI 产品经理管培生及智能运营管培生，均在武侯区。',
+    relatedRole: {
+      title: '成都 · AI 产品经理管培生（2027 届）',
+      applyUrl: 'https://www.iguopin.com/job/detail?id=218787457573847360',
+      note: '计算机、软件工程、信息管理等本科优先。做企业 AI 产品功能、提示词、质量评估和迭代指标。单岗信息标注 2027年6月1日截止，时刻及薪资以国聘和招聘方为准。',
+    },
     salaryKind: '未公开',
     salarySourceUrl: 'https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=5B6E7424BB1218A4E0653A68DD0E9B18',
-    salarySourceLabel: '浙大就业网雇主同届简章综合登记12K/月以上，两岗定薪待核',
+    salarySourceLabel: '浙大就业网雇主同届简章综合登记 12K/月以上，各单岗定薪待核',
   },
   'crdigital-data-ai-product-2027': {
     eligible: true,
