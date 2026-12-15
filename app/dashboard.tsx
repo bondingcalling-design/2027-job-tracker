@@ -326,7 +326,7 @@ export default function Dashboard() {
           item.city,
           item.notes,
           item.fitReason,
-          screeningReviews[item.id]?.relatedRole?.title,
+          ...(screeningReviews[item.id]?.relatedRoles ?? []).map((role) => role.title),
           ...item.tracks,
         ]
           .join(' ')
@@ -407,7 +407,7 @@ export default function Dashboard() {
     const curated = active.filter((item) =>
       !item.isCustom &&
       screeningReviews[item.id]?.eligible === true &&
-      !locationExclusions[item.id],
+      !locationExclusions[item.id] && !isDeadlineExpired(item, clockNow),
     ).length;
     return {
       total: active.length,
@@ -651,10 +651,10 @@ export default function Dashboard() {
               央国企约 12 万年包及较好福利可放宽岗位匹配度。高福利例外须注明薪资未知与风险。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              当前按北京时间 {chinaToday(clockNow)} 判断网申期限。已核实截止时刻的岗位按分钟倒计时。最近复核 2026-12-02，各岗位详情注明核验日期。
+              最近复核 2026-12-15。网申期限按北京时间 {chinaToday(clockNow)} 计算。已截止且未开始的岗位移出待投列表，已有准备或投递进度继续保留。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              成都智能硬件软件产品优先看千里智驾的无人车场站 Agent 产品和寻影的智能影像软件产品。成都 B 端方向可看云筑 AI 产品、北森软件产品。
+              本次新增中远海运科技的航运 AI 产品经理、中国东信的产品培训生和云筑的成都智慧用工产品经理。云筑新岗在原公司卡片详情中。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               寻影成都软件产品岗先发正式 Offer，再提前实习至少两个月；北森成都软件产品岗公开区间为 14–20K/月 × 14 薪。
@@ -1529,21 +1529,21 @@ function ScreeningNote({ item }: { item: Opportunity }) {
   const preferredCityNote = getPreferredCityNote(item.city);
   return (
     <div className="mt-2 min-w-0 space-y-1 whitespace-normal break-words text-xs leading-5 text-muted-foreground">
-      {review.relatedRole ? (
-        <div>
+      {review.relatedRoles?.map((role) => (
+        <div key={role.applyUrl}>
           <a
             className="inline-flex items-center gap-1 text-primary hover:underline"
-            href={review.relatedRole.applyUrl}
+            href={role.applyUrl}
             target="_blank"
             rel="noreferrer"
             onClick={(event) => event.stopPropagation()}
           >
-            {review.relatedRole.title}
+            {role.title}
             <ArrowUpRight className="size-3" />
           </a>
-          <p>{review.relatedRole.note}</p>
+          <p>{role.note}</p>
         </div>
-      ) : null}
+      ))}
       {review.exceptionReason ? (
         <p className="text-orange-700">破格推荐：{review.exceptionReason}</p>
       ) : null}

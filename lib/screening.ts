@@ -7,7 +7,7 @@ export type ScreeningReview = {
   salarySourceLabel?: string;
   exceptionReason?: string;
   // Also track a different opening on the same employer card.
-  relatedRole?: { title: string; applyUrl: string; note: string };
+  relatedRoles?: { title: string; applyUrl: string; note: string }[];
 };
 
 // 城市边界独立于岗位质量：不去北京、西安；其他小城市若没有明确的目标城市工作地，先不占待投递列表。
@@ -78,6 +78,18 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'coscoshipping-tech-ai-product-2027': {
+    eligible: true,
+    reason: '央企子公司新发本科产品校招，航运 AI 场景需要行业需求拆解、原型与数据分析，重庆是单岗公开工作地。',
+    salaryKind: '未公开',
+  },
+  'caih-product-trainee-2027': {
+    eligible: true,
+    reason: '国有控股企业独立产品方向，计算机本科可报，负责 AI 业务需求和产品迭代，深圳名额及英语六级需确认。',
+    salaryKind: '本届公开',
+    salarySourceUrl: 'https://scc.hnu.edu.cn/detail/job?id=3232229&online_id=3592366',
+    salarySourceLabel: '湖南大学就业网雇主同届南宁校招综合区间 10–15K/月，深圳产品单岗待核',
+  },
   'qianli-robotaxi-agent-product-chengdu-2027': {
     eligible: true,
     reason: '成都单岗主要做车队场站软件产品定义与设备联动，本科不限专业，Agent 及真实硬件实践有明示要求。',
@@ -182,11 +194,11 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'tongcheng-b2b-commercial-product-suzhou-2027': {
     eligible: true,
-    relatedRole: {
+    relatedRoles: [{
       title: '成都 · 技术产品经理（中后台与 AI 知识工程，2027 届）',
       applyUrl: 'https://mhr.ly.com/recruit/schoolPortal/',
       note: '11月30日补招公告再次列出成都正式岗。做国际机票中后台的流程规则、PRD、AI 问答与知识检索，理工本科优先，要求 SQL 和 Python 基础。成都薪资和正式截止待核。官网搜「中后台与AI知识工程」，选正式岗。',
-    },
+    }],
     reason: '苏州本科中后台岗，覆盖商户工具和 AI 应用。苏州同届相近产品岗公开月薪下限超过 10K，此岗实际薪资待确认。',
     salaryKind: '招聘转载参考', monthlyMin: 14000,
     salarySourceUrl: 'https://www.nowcoder.com/jobs/detail/470611',
@@ -441,12 +453,19 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'yzw-procurement-product-trainee-2027': {
     eligible: true,
-    reason: '成都云筑供采平台做 B 端需求与产品设计。同公司还有 AI 产品经理管培生及智能运营管培生，均在武侯区。',
-    relatedRole: {
-      title: '成都 · AI 产品经理管培生（2027 届）',
-      applyUrl: 'https://www.iguopin.com/job/detail?id=218787457573847360',
-      note: '计算机、软件工程、信息管理等本科优先。做企业 AI 产品功能、提示词、质量评估和迭代指标。单岗信息标注 2027年6月1日截止，时刻及薪资以国聘和招聘方为准。',
-    },
+    reason: '成都云筑的供采平台、智慧用工与 AI 产品岗均为 B 端产品方向。',
+    relatedRoles: [
+      {
+        title: '成都 · 产品经理管培生（智慧用工，2027 届） · 4 星',
+        applyUrl: 'https://www.iguopin.com/job/detail?id=217167393393214449',
+        note: '12月15日复核。成都武侯，接受本科，建筑和互联网类专业优先。负责客户调研、业务流程梳理和 AI 产品设计，可用企业端流程与 AI 应用经历对应。岗位资料标注 2027年6月15日截止，时刻以国聘单岗为准。浙大就业网雇主同届简章综合登记为 12K/月以上。',
+      },
+      {
+        title: '成都 · AI 产品经理管培生（2027 届）',
+        applyUrl: 'https://www.iguopin.com/job/detail?id=218787457573847360',
+        note: '计算机、软件工程、信息管理等本科优先。做企业 AI 产品功能、提示词、质量评估和迭代指标。单岗信息标注 2027年6月1日截止，时刻及薪资以国聘和招聘方为准。',
+      },
+    ],
     salaryKind: '未公开',
     salarySourceUrl: 'https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=5B6E7424BB1218A4E0653A68DD0E9B18',
     salarySourceLabel: '浙大就业网雇主同届简章综合登记 12K/月以上，各单岗定薪待核',
@@ -1278,7 +1297,7 @@ export function isOpportunityInScope(item: ProgressItem, retiredIds: readonly st
   if (item.stage === '放弃' || retiredIds.includes(item.id)) return false;
   if (protectedStages.has(item.stage)) return true;
   const reference = asOfDate ? Date.parse(`${asOfDate}T00:00:00+08:00`) : timestamp;
-  if (!item.isCustom && isDeadlineExpired(item, reference)) return false;
+  if (isDeadlineExpired(item, reference)) return false;
   const review = screeningReviews[item.id];
   return (review ? review.eligible : item.isCustom) && !locationExclusions[item.id];
 }

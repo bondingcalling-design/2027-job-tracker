@@ -33,6 +33,11 @@ export function normalizeCompanyName(company: string) {
     .replace(/[^a-z0-9\u3400-\u9fff]/g, '');
   // 已确认的同一招聘品牌/经营主体别名，避免用户手动记录与新种子重复；不按集团名称泛合并子公司。
   const aliases: Record<string, string> = {
+    中远海科: '中远海运科技',
+    中国东信: '中国东信',
+    东盟信息港: '中国东信',
+    中国东盟信息港: '中国东信',
+    caih: '中国东信',
     afari: '千里科技',
     千里智驾: '千里科技',
     千里智驾科技: '千里科技',

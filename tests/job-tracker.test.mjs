@@ -489,7 +489,7 @@ test('October 19 SOE additions use verified undergraduate roles and do not inven
 
 test('recommendations exclude internet megafirms; adjacent roles require an explicit exception; private floor is 10K', () => {
   const selected = visible(initial());
-  assert.equal(selected.length, 97);
+  assert.equal(selected.length, 99);
   const internetMegafirms = /字节|美团|拼多多|腾讯|百度|阿里巴巴/;
   for (const item of selected) {
     assert.doesNotMatch(item.company, internetMegafirms);
@@ -1084,4 +1084,31 @@ test('company-level dedup keeps existing user progress and suppresses a new seed
   const waitingReloaded = mergeOpportunities(seedOpportunities, [...withoutPylontech, olderWaitingRecord], now);
   assert.equal(waitingReloaded.some((item) => item.id === 'pylontech-cloud-product-2027'), false);
   assert.equal(waitingReloaded.filter((item) => normalizeCompanyName(item.company) === normalizeCompanyName('派能科技')).length, 1);
+});
+
+
+test('December update removes expired pending jobs and keeps application progress', () => {
+  const cutoff = Date.parse('2026-12-15T12:00:00+08:00');
+  const rows = initial();
+  const expired = rows.find((item) => item.id === 'manulife-next-ai-data-2027');
+  const custom = { ...expired, id: 'custom-expired', isCustom: true };
+  for (const item of [expired, custom]) {
+    assert.equal(isOpportunityInScope(item, retiredSeedIds, undefined, cutoff), false);
+    assert.equal(isOpportunityInScope({ ...item, stage: '准备中' }, retiredSeedIds, undefined, cutoff), true);
+    assert.equal(isOpportunityInScope({ ...item, stage: '面试' }, retiredSeedIds, undefined, cutoff), true);
+  }
+  const dueTomorrow = rows.find((item) => item.id === 'unionpay-shanghai-business-product-2027');
+  assert.equal(isOpportunityInScope(dueTomorrow, retiredSeedIds, undefined, cutoff), true);
+
+  for (const id of ['coscoshipping-tech-ai-product-2027', 'caih-product-trainee-2027']) {
+    const item = rows.find((row) => row.id === id);
+    assert.equal(isOpportunityInScope(item, retiredSeedIds, undefined, cutoff), true);
+    assert.ok(item.recommendation >= 4);
+    assert.match(item.degreeGate, /本科|本硕/);
+    assert.doesNotMatch(item.city, /北京|西安/);
+  }
+  assert.equal(normalizeCompanyName('中国—东盟信息港股份有限公司'), normalizeCompanyName('中国东信'));
+  const yzw = screeningReviews['yzw-procurement-product-trainee-2027'];
+  assert.match(yzw.relatedRoles[0].title, /智慧用工/);
+  assert.match(yzw.relatedRoles[1].title, /AI 产品/);
 });
