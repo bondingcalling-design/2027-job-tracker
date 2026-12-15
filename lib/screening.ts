@@ -1295,9 +1295,10 @@ export function deadlineCountdown(item: DeadlineItem, timestamp = Date.now()) {
 // 显式传日期用于历史审计，按该日北京时间零点判断；正常页面按实际时刻判断。
 export function isOpportunityInScope(item: ProgressItem, retiredIds: readonly string[], asOfDate?: string, timestamp = Date.now()) {
   if (item.stage === '放弃' || retiredIds.includes(item.id)) return false;
-  if (protectedStages.has(item.stage)) return true;
+  const protectedStage = protectedStages.has(item.stage);
   const reference = asOfDate ? Date.parse(`${asOfDate}T00:00:00+08:00`) : timestamp;
-  if (isDeadlineExpired(item, reference)) return false;
+  if ((!protectedStage || item.stage === '准备中') && isDeadlineExpired(item, reference)) return false;
+  if (protectedStage) return true;
   const review = screeningReviews[item.id];
   return (review ? review.eligible : item.isCustom) && !locationExclusions[item.id];
 }

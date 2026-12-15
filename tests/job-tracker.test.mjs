@@ -119,7 +119,7 @@ test('direction correction hides unstarted coding and uncertain roles but retain
       for (const field of ['stage', 'notes', 'favorite', 'appliedAt', 'nextActionAt', 'createdAt', 'updatedAt']) {
         assert.equal(kept[field], saved[field], `${id}: ${field}`);
       }
-      assert.equal(isOpportunityInScope(kept, retiredSeedIds, '2026-11-02'), stage !== '放弃', id);
+      assert.equal(isOpportunityInScope(kept, retiredSeedIds, '2026-11-02'), stage !== '放弃' && (stage !== '准备中' || !isDeadlineExpired(kept, Date.parse('2026-11-02T00:00:00+08:00'))), id);
     }
   }
   for (const row of visible(initial()).filter((item) => item.stage === '待投递')) {
@@ -199,7 +199,7 @@ test('November 25 Chengdu review keeps pay differences and existing decisions', 
   }
 });
 
-test('a precise deadline never deletes preparing or interview progress and cannot revive abandoned cards', () => {
+test('a precise deadline hides preparing cards while preserving stored progress', () => {
   const original = initial().find((item) => item.id === 'sinopec-jiangsu-ai-2027');
   const cutoff = Date.parse('2026-10-28T17:00:00+08:00');
   for (const stage of ['准备中', '已投递', '笔试', '面试', 'Offer']) {
@@ -208,7 +208,7 @@ test('a precise deadline never deletes preparing or interview progress and canno
     assert.equal(restored.stage, stage);
     assert.equal(restored.notes, saved.notes);
     assert.equal(restored.nextActionAt, saved.nextActionAt);
-    assert.equal(isOpportunityInScope(restored, retiredSeedIds, undefined, cutoff), true);
+    assert.equal(isOpportunityInScope(restored, retiredSeedIds, undefined, cutoff), stage !== '准备中');
     assert.equal(isDeadlineExpired(restored, cutoff), true);
   }
   assert.equal(isOpportunityInScope({ ...original, stage: '放弃' }, retiredSeedIds, undefined, cutoff - 1), false);
@@ -431,7 +431,7 @@ test('October 27 deadline additions are distinct undergraduate SOE units with ho
     const row = fresh.find((entry) => entry.id === id);
     assert.equal(isOpportunityInScope(row, retiredSeedIds, '2026-10-27'), false); // later direction review
     assert.equal(isOpportunityInScope(row, retiredSeedIds, '2026-10-29'), false);
-    assert.equal(isOpportunityInScope({ ...row, stage: '准备中' }, retiredSeedIds, '2026-10-29'), true);
+    assert.equal(isOpportunityInScope({ ...row, stage: '准备中' }, retiredSeedIds, '2026-10-29'), false);
   }
   for (const id of ids.slice(0, 2)) {
     const item = seedOpportunities.find((seed) => seed.id === id);
@@ -981,7 +981,7 @@ test('October 14 employer review keeps Uniview conditional and INVT as a low-pri
   }
 });
 
-test('October 19 update adds distinct undergraduate roles and removes expired unstarted cards only', () => {
+test('October 19 update adds distinct undergraduate roles and hides expired cards before submission', () => {
   const ids = [
     'irootech-energy-ba-2027',
     'shixi-data-security-product-2027',
@@ -1010,7 +1010,7 @@ test('October 19 update adds distinct undergraduate roles and removes expired un
   assert.equal(isOpportunityInScope(expired, retiredSeedIds, '2026-10-15'), false); // duties unconfirmed
   assert.equal(isOpportunityInScope(expired, retiredSeedIds, '2026-10-19'), false);
   expired.stage = '准备中';
-  assert.equal(isOpportunityInScope(expired, retiredSeedIds, '2026-10-19'), true);
+  assert.equal(isOpportunityInScope(expired, retiredSeedIds, '2026-10-19'), false);
   assert.equal(isOpportunityInScope({ ...expired, stage: '已投递' }, retiredSeedIds, '2026-10-19'), true);
 });
 
@@ -1023,7 +1023,7 @@ test('city screening hides only unstarted out-of-scope locations and preserves p
     assert.equal(isOpportunityInScope(item, retiredSeedIds), false, id);
     item.stage = '准备中';
     item.notes = '用户已有准备进度';
-    assert.equal(isOpportunityInScope(item, retiredSeedIds), true, id);
+    assert.equal(isOpportunityInScope({ ...item, endDate: null }, retiredSeedIds), true, id);
   }
   assert.equal(Object.keys(locationExclusions).length, 10);
   const dalian = stored.find((opportunity) => opportunity.id === 'bankcomm-fintech-2027');
@@ -1087,18 +1087,19 @@ test('company-level dedup keeps existing user progress and suppresses a new seed
 });
 
 
-test('December update removes expired pending jobs and keeps application progress', () => {
+test('expired pending and preparing jobs are hidden while submitted progress stays visible', () => {
   const cutoff = Date.parse('2026-12-15T12:00:00+08:00');
   const rows = initial();
   const expired = rows.find((item) => item.id === 'manulife-next-ai-data-2027');
   const custom = { ...expired, id: 'custom-expired', isCustom: true };
   for (const item of [expired, custom]) {
     assert.equal(isOpportunityInScope(item, retiredSeedIds, undefined, cutoff), false);
-    assert.equal(isOpportunityInScope({ ...item, stage: '准备中' }, retiredSeedIds, undefined, cutoff), true);
+    assert.equal(isOpportunityInScope({ ...item, stage: '准备中' }, retiredSeedIds, undefined, cutoff), false);
     assert.equal(isOpportunityInScope({ ...item, stage: '面试' }, retiredSeedIds, undefined, cutoff), true);
   }
   const dueTomorrow = rows.find((item) => item.id === 'unionpay-shanghai-business-product-2027');
   assert.equal(isOpportunityInScope(dueTomorrow, retiredSeedIds, undefined, cutoff), true);
+  assert.equal(isOpportunityInScope({ ...dueTomorrow, stage: '准备中' }, retiredSeedIds, undefined, cutoff), true);
 
   for (const id of ['coscoshipping-tech-ai-product-2027', 'caih-product-trainee-2027']) {
     const item = rows.find((row) => row.id === id);

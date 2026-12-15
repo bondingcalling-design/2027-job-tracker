@@ -651,7 +651,7 @@ export default function Dashboard() {
               央国企约 12 万年包及较好福利可放宽岗位匹配度。高福利例外须注明薪资未知与风险。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              最近复核 2026-12-15。网申期限按北京时间 {chinaToday(clockNow)} 计算。已截止且未开始的岗位移出待投列表，已有准备或投递进度继续保留。
+              最近复核 2026-12-15。网申期限按北京时间 {chinaToday(clockNow)} 计算。已截止的待投递和准备中岗位自动移出看板，已投递后的进度继续保留。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               本次新增中远海运科技的航运 AI 产品经理、中国东信的产品培训生和云筑的成都智慧用工产品经理。云筑新岗在原公司卡片详情中。
