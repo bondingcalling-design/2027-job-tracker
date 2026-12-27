@@ -490,7 +490,7 @@ test('October 19 SOE additions use verified undergraduate roles and do not inven
 
 test('recommendations exclude internet megafirms; adjacent roles require an explicit exception; private floor is 10K', () => {
   const selected = visible(initial());
-  assert.equal(selected.length, 101);
+  assert.equal(selected.length, 104);
   const internetMegafirms = /字节|美团|拼多多|腾讯|百度|阿里巴巴/;
   for (const item of selected) {
     assert.doesNotMatch(item.company, internetMegafirms);
@@ -1137,6 +1137,24 @@ test('December review keeps highlighted roles on their company cards and leads o
   assert.equal(active.some((item) => /亚信科技|药易购|安永|Veeva|川能智网/.test(item.company)), false);
   const lead = followUps.find((row) => row.title.includes('药易购'));
   assert.equal(isDeadlineExpired(lead, Date.parse('2027-01-01T00:00:00+08:00')), true);
+});
+
+test('December high-fit additions preserve existing company decisions and distinguish graduate from open-market roles', () => {
+  const active = initial().filter((row) => isOpportunityInScope(row, retiredSeedIds, '2026-12-27'));
+  for (const name of ['平安科技（深圳）有限公司', '广东省电信规划设计院有限公司', 'Hitachi Energy Chongqing Transformer Company Ltd']) {
+    const matches = active.filter((row) => normalizeCompanyName(row.company) === normalizeCompanyName(name));
+    assert.equal(matches.length, 1, name);
+    const [job] = matches;
+    assert.ok(job.recommendation >= 4);
+    assert.match(job.degreeGate, /本科/);
+    assert.ok(job.city.includes('成都') || job.ownership === '外企');
+    assert.equal(screeningReviews[job.id].monthlyMin, undefined);
+    assert.equal(job.endDate, null);
+    assert.equal(new URL(job.applyUrl).protocol, 'https:');
+    const old = { ...job, company: name, id: 'prior', isCustom: true, stage: '放弃' };
+    assert.ok(!mergeOpportunities(seedOpportunities, [old], now).some((row) => row.id === job.id));
+  }
+  assert.match(active.find((row) => row.id === 'hitachi-energy-chongqing-r0140801').role, /社招/);
 });
 
 test('a reported closure removes pending and preparing roles without inventing a deadline or erasing interviews', () => {

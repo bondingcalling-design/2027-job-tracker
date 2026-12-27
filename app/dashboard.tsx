@@ -208,6 +208,8 @@ export default function Dashboard() {
   const [stage, setStage] = useState('全部阶段');
   const [sort, setSort] = useState('recommended');
   const [favoriteOnly, setFavoriteOnly] = useState(false);
+  const [highOnly, setHighOnly] = useState(false);
+  const [chengduOnly, setChengduOnly] = useState(false);
   const [upcomingOnly, setUpcomingOnly] = useState(false);
   const [showAbandoned, setShowAbandoned] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
@@ -256,6 +258,8 @@ export default function Dashboard() {
     stage,
     sort,
     favoriteOnly,
+    highOnly,
+    chengduOnly,
     upcomingOnly,
     showAbandoned,
     showArchived,
@@ -341,6 +345,8 @@ export default function Dashboard() {
       if (scale !== '全部规模' && item.scale !== scale) return false;
       if (stage !== '全部阶段' && item.stage !== stage) return false;
       if (favoriteOnly && !item.favorite) return false;
+      if (highOnly && item.recommendation < 4) return false;
+      if (chengduOnly && !item.city.includes('成都')) return false;
       if (upcomingOnly) {
         const days = daysUntil(item.endDate);
         if (days === null || days < 0 || days > 30 || isDeadlineExpired(item, clockNow)) return false;
@@ -389,6 +395,8 @@ export default function Dashboard() {
     stage,
     sort,
     favoriteOnly,
+    highOnly,
+    chengduOnly,
     upcomingOnly,
     showAbandoned,
     showArchived,
@@ -470,6 +478,8 @@ export default function Dashboard() {
     setScale('全部规模');
     setStage('全部阶段');
     setFavoriteOnly(false);
+    setHighOnly(false);
+    setChengduOnly(false);
     setUpcomingOnly(false);
     setShowAbandoned(false);
     setShowArchived(false);
@@ -655,7 +665,7 @@ export default function Dashboard() {
               本批更新 2026-12-27。北京时间 {chinaToday(clockNow)}，已过期的待投递和准备中岗位自动移出看板，已投递后的进度继续保留。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              成都产品岗优先看云筑和思特奇的同公司职位。外企新增毕马威成都科技咨询、博世苏州初级顾问，均需确认具体分工。
+              成都先看 AI 医健产品和政企数据咨询。重庆的外企能源分析岗接受 0 年经验，属于社招，需确认毕业到岗时间。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               寻影成都软件产品岗先发正式 Offer，再提前实习至少两个月；北森成都软件产品岗公开区间为 14–20K/月 × 14 薪。
@@ -699,23 +709,25 @@ export default function Dashboard() {
 
         <section aria-label="本批岗位核查" className="mt-5 rounded-[18px] border border-primary/20 bg-primary/5 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold">成都高亮岗与外企</h2>
+            <h2 className="text-base font-semibold">本次新增 · 四星及以上</h2>
             <div className="flex flex-wrap gap-2">
-              {['yzw-procurement-product-trainee-2027', 'sitech-ai-product-2027'].map((id) => {
+              {['pingan-tech-health-agent-2027', 'gptdi-chengdu-data-consulting-2027', 'hitachi-energy-chongqing-r0140801'].map((id) => {
                 const item = items.find((row) => row.id === id);
-                if (!item || item.archived || !isOpportunityInScope(item, retiredSeedIds, undefined, clockNow)) return null;
+                if (!item || item.recommendation < 4 || item.archived || !isOpportunityInScope(item, retiredSeedIds, undefined, clockNow)) return null;
                 return <Button key={id} variant="outline" size="sm" onClick={() => focusOpportunity(item)}>{item.company} · {item.stage}</Button>;
               })}
-              <Button size="sm" onClick={() => {
+              {(['成都', '外企'] as const).map((scope) => <Button key={scope} size="sm" onClick={() => {
                 resetFilters();
-                setOwnership('外企');
+                setHighOnly(true);
+                if (scope === '成都') setChengduOnly(true);
+                else setOwnership('外企');
                 setExpandedId(null);
                 setPage(1);
                 document.getElementById('opportunity-table')?.scrollIntoView({ behavior: 'smooth' });
-              }}>只看外企</Button>
+              }}>{scope}四星以上</Button>)}
             </div>
           </div>
-          <p className="my-2 text-xs leading-5 text-muted-foreground">点公司查看原投递记录。下方核查清单独立于机会统计，薪资以招聘方确认为准。</p>
+          <p className="my-2 text-xs leading-5 text-muted-foreground">点公司展开详情。快捷筛选覆盖历次记录，含四星。下方保留此前的高亮岗位和待核清单，不计入本次新增。</p>
           {[
             { label: '高亮岗位逐项核查', rows: highlighted },
             { label: '外企、BOSS 与其他待核岗位', rows: followUps },
@@ -888,6 +900,20 @@ export default function Dashboard() {
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  size="sm"
+                  variant={highOnly ? 'secondary' : 'outline'}
+                  aria-pressed={highOnly}
+                  onClick={() => setHighOnly((value) => !value)}
+                >
+                  {highOnly && '✓ '}四星及以上
+                </Button>
+                <Button size="sm" variant={chengduOnly ? 'secondary' : 'outline'}
+                  aria-pressed={chengduOnly}
+                  onClick={() => setChengduOnly((value) => !value)}
+                >
+                  {chengduOnly && '✓ '}工作地含成都
+                </Button>
                 <Button
                   size="sm"
                   variant={favoriteOnly ? 'secondary' : 'ghost'}

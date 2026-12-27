@@ -79,6 +79,21 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'pingan-tech-health-agent-2027': {
+    eligible: true, salaryKind: '未公开',
+    reason: '官网明确招收 2027 届本科，工作地包括成都。知识库、工具调用、交互和评测与 AI 产品经历匹配。',
+    exceptionReason: '同城同届同类岗位参考超过 10K，仅供筛选。平安科技成都单岗未披露薪资，不计为已确认过线。',
+    salarySourceUrl: 'https://jy.scu.edu.cn/index/index/employjobdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh4Y9-Kz7bOs4bddricp9CWi5qikaeWacSdqLqGfaK2w4iil5C4zNbGiL-E',
+    salarySourceLabel: '川大就业网 · 彩讯同届 AI 产品经理，工作地含成都，仅作市场参考',
+  },
+  'gptdi-chengdu-data-consulting-2027': {
+    eligible: true, salaryKind: '未公开',
+    reason: '中国通服广东公司招聘，数据要素方向明确接受计算机本科、列成都。核心工作含需求分析与业务建模，需接受驻点。',
+  },
+  'hitachi-energy-chongqing-r0140801': {
+    eligible: true, salaryKind: '未公开',
+    reason: '能源行业经营分析和看板方向。官网接受 0 年经验的计算机本科，需核对毕业到岗时间与 BI 工具要求。',
+  },
   'kpmg-technology-chengdu-2027': {
     eligible: true, salaryKind: '未公开',
     reason: '成都 26/27 校招有数智化咨询方向，需确认能否定向及唯一志愿的使用规则。',
