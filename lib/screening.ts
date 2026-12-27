@@ -6,6 +6,7 @@ export type ScreeningReview = {
   salarySourceUrl?: string;
   salarySourceLabel?: string;
   exceptionReason?: string;
+  stoppedAsOf?: string;
   // Also track a different opening on the same employer card.
   relatedRoles?: { title: string; applyUrl: string; note: string }[];
 };
@@ -78,6 +79,21 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'kpmg-technology-chengdu-2027': {
+    eligible: true, salaryKind: '未公开',
+    reason: '成都 26/27 校招有数智化咨询方向，需确认能否定向及唯一志愿的使用规则。',
+  },
+  'bosch-ewm-suzhou-graduate': {
+    eligible: true, salaryKind: '未公开',
+    reason: '博世明确接受计算机应届本科，含业务需求和流程分析。',
+    exceptionReason: '外企全职顾问备选，含实施与上线支持。年薪、工作强度及 2027 届入职时间未确认。',
+  },
+  'baicizhan-consumer-chengdu-2027': {
+    eligible: true, salaryKind: '本届公开', monthlyMin: 12000,
+    reason: '成都 27 届本科产品岗，侧重需求分析和产品设计，C 端方向放在备选。',
+    salarySourceUrl: 'https://www.zhipin.com/zhaopin/60f1557113b5d0d91Hd_3d-9EA~~/',
+    salarySourceLabel: 'BOSS 直聘列明 12–20K/月 × 15 薪',
+  },
   'coscoshipping-tech-ai-product-2027': {
     eligible: true,
     reason: '央企子公司新发本科产品校招，航运 AI 场景需要行业需求拆解、原型与数据分析，重庆是单岗公开工作地。',
@@ -115,8 +131,8 @@ export const screeningReviews: Record<string, ScreeningReview> = {
     salaryKind: '未公开',
   },
   'shopee-insurance-core-product-2027': {
-    eligible: true,
-    reason: '深圳 2027 届正式校招产品岗，计算机本科优先，负责复杂业务系统与多方接口设计。英语是硬条件。',
+    eligible: false, stoppedAsOf: '2026-12-27',
+    reason: '锦鲤求职标注保险核心系统产品经理已停招，保留已投进度。',
     salaryKind: '招聘转载参考',
     salarySourceUrl: 'https://www.zhipin.com/zhaopin/3d6367c51f01c3d31HN-09u7EQ~~/',
     salarySourceLabel: '深圳同名社招 15–25K/月 × 15 薪参考，2027 校招单岗未公开',
@@ -461,9 +477,9 @@ export const screeningReviews: Record<string, ScreeningReview> = {
         note: '12月15日复核。成都武侯，接受本科，建筑和互联网类专业优先。负责客户调研、业务流程梳理和 AI 产品设计，可用企业端流程与 AI 应用经历对应。岗位资料标注 2027年6月15日截止，时刻以国聘单岗为准。浙大就业网雇主同届简章综合登记为 12K/月以上。',
       },
       {
-        title: '成都 · AI 产品经理管培生（2027 届）',
+        title: '成都 · AI 产品经理管培生（2027 届） · 5 星',
         applyUrl: 'https://www.iguopin.com/job/detail?id=218787457573847360',
-        note: '计算机、软件工程、信息管理等本科优先。做企业 AI 产品功能、提示词、质量评估和迭代指标。单岗信息标注 2027年6月1日截止，时刻及薪资以国聘和招聘方为准。',
+        note: '12月27日国聘可申请。计算机、软件工程、信息管理等本科优先。重点讲多角色业务需求、知识库问答、提示词优化与采纳率评估。岗位汇总表列 18–23 万/年，校招宝参考 13–16K × 14 薪，标注 2027年6月1日截止。具体时刻及定薪以国聘和招聘方为准。',
       },
     ],
     salaryKind: '未公开',
@@ -1023,6 +1039,11 @@ export const screeningReviews: Record<string, ScreeningReview> = {
     salarySourceLabel: '2027产品经理同岗转载，非官网报价',
   },
   'sitech-ai-product-2027': {
+    relatedRoles: [{
+      title: '成都 · 产品经理-运营（00157166，成都易信同名方向） · 4 星',
+      applyUrl: 'https://xyzp.myyule.com#/recruit/recruitDetail?dynamicId=2091793743233187840',
+      note: '思特奇 12月22日收官简章列成都本科岗，12月27日单岗显示立即投递。物联网工程明确在专业名单中，产品实习优先。做客户访谈、需求说明和原型确认，可讲计费结算及企业 AI。成都易信为汇总表所列单位，实际签约主体待核。单岗面议，往届同城产品岗仅供参考。',
+    }],
     eligible: true, reason: '成都单岗00157130明确接受计算机相关本科，职责覆盖AI原生产品需求、原型、验收与迭代。月薪下限采用往届成都产品岗参考。',
     salaryKind: '往届参考', monthlyMin: 11000,
     salarySourceUrl: 'https://m.zhipin.com/zhaopin/b3ce09c8e956c20c0nB_0tu5Ew~~/',
@@ -1297,9 +1318,12 @@ export function isOpportunityInScope(item: ProgressItem, retiredIds: readonly st
   if (item.stage === '放弃' || retiredIds.includes(item.id)) return false;
   const protectedStage = protectedStages.has(item.stage);
   const reference = asOfDate ? Date.parse(`${asOfDate}T00:00:00+08:00`) : timestamp;
-  if ((!protectedStage || item.stage === '准备中') && isDeadlineExpired(item, reference)) return false;
-  if (protectedStage) return true;
   const review = screeningReviews[item.id];
+  if (!protectedStage || item.stage === '准备中') {
+    if (isDeadlineExpired(item, reference)) return false;
+    if (review?.stoppedAsOf && review.stoppedAsOf <= chinaToday(reference)) return false;
+  }
+  if (protectedStage) return true;
   return (review ? review.eligible : item.isCustom) && !locationExclusions[item.id];
 }
 

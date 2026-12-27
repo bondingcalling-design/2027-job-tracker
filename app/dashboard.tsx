@@ -49,6 +49,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { retiredSeedIds } from '@/lib/opportunities';
 import { focusEmployers } from '@/lib/focus-employers';
+import { highlighted, followUps } from '@/lib/december-review';
 import { normalizeCompanyName } from '@/lib/opportunity-state';
 import { chinaToday, deadlineCountdown, getDeadlineTime, getPreferredCityNote, isDeadlineExpired, isOpportunityInScope, isProtectedFromScreening, locationExclusions, screeningReviews } from '@/lib/screening';
 
@@ -651,25 +652,16 @@ export default function Dashboard() {
               央国企约 12 万年包及较好福利可放宽岗位匹配度。高福利例外须注明薪资未知与风险。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              最近复核 2026-12-15。网申期限按北京时间 {chinaToday(clockNow)} 计算。已截止的待投递和准备中岗位自动移出看板，已投递后的进度继续保留。
+              本批更新 2026-12-27。北京时间 {chinaToday(clockNow)}，已过期的待投递和准备中岗位自动移出看板，已投递后的进度继续保留。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              本次新增中远海运科技的航运 AI 产品经理、中国东信的产品培训生和云筑的成都智慧用工产品经理。云筑新岗在原公司卡片详情中。
+              成都产品岗优先看云筑和思特奇的同公司职位。外企新增毕马威成都科技咨询、博世苏州初级顾问，均需确认具体分工。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               寻影成都软件产品岗先发正式 Offer，再提前实习至少两个月；北森成都软件产品岗公开区间为 14–20K/月 × 14 薪。
             </p>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               <a className="underline underline-offset-2" href="https://thunisoft.zhiye.com/campus/detail?jobAdId=ffc4fad8-e2b0-4c0c-9e7e-a1dbcae98109" target="_blank" rel="noreferrer">华宇软件成都 AI 产品经理</a>接受本科，单岗薪资待核。
-            </p>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              展开云筑原有卡片，可直达<a className="underline underline-offset-2" href="https://www.iguopin.com/job/detail?id=218787457573847360" target="_blank" rel="noreferrer">成都 AI 产品经理管培生</a>。岗位做企业 AI 功能设计和效果评估，接受计算机本科。
-            </p>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              <a className="underline underline-offset-2" href="https://www.sony.com.cn/content/sonyportal_hr/Campus_Recruitment.html" target="_blank" rel="noreferrer">索尼中国校招</a>复核至 11月30日，上海总部市场企划本批已截止，成都未查到可确认开放的本科产品校招岗。
-            </p>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              成都备选<a className="underline underline-offset-2" href="https://www.zhipin.com/job_detail/a8cae96a2debf1910nxy2tS0EFZY.html" target="_blank" rel="noreferrer">知道创宇 2027 届产品经理</a>标注本科、12–20K/月，需提前每周全职实习，正式录用条件与具体业务待确认。
             </p>
             <p className="mt-2 inline-flex max-w-2xl rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs leading-5 text-amber-900">
               城市边界：北京、西安不投；优先一线／新一线及沿海、南方高科技城市。多城市岗位须核对具体工作地。
@@ -705,7 +697,50 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <section aria-labelledby="focus-employers-title" className="mt-5 rounded-[18px] border border-primary/20 bg-primary/5 p-4 sm:p-5">
+        <section aria-label="本批岗位核查" className="mt-5 rounded-[18px] border border-primary/20 bg-primary/5 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold">成都高亮岗与外企</h2>
+            <div className="flex flex-wrap gap-2">
+              {['yzw-procurement-product-trainee-2027', 'sitech-ai-product-2027'].map((id) => {
+                const item = items.find((row) => row.id === id);
+                if (!item || item.archived || !isOpportunityInScope(item, retiredSeedIds, undefined, clockNow)) return null;
+                return <Button key={id} variant="outline" size="sm" onClick={() => focusOpportunity(item)}>{item.company} · {item.stage}</Button>;
+              })}
+              <Button size="sm" onClick={() => {
+                resetFilters();
+                setOwnership('外企');
+                setExpandedId(null);
+                setPage(1);
+                document.getElementById('opportunity-table')?.scrollIntoView({ behavior: 'smooth' });
+              }}>只看外企</Button>
+            </div>
+          </div>
+          <p className="my-2 text-xs leading-5 text-muted-foreground">点公司查看原投递记录。下方核查清单独立于机会统计，薪资以招聘方确认为准。</p>
+          {[
+            { label: '高亮岗位逐项核查', rows: highlighted },
+            { label: '外企、BOSS 与其他待核岗位', rows: followUps },
+          ].map(({ label, rows }) => (
+            <details key={label} className="border-t border-primary/15">
+              <summary className="cursor-pointer py-2 text-sm font-medium text-primary">{label}</summary>
+              <div className="grid gap-2 pb-3 md:grid-cols-2">
+                {rows.map((row) => {
+                  const card = items.find((item) => item.id === row.companyId);
+                  if (isDeadlineExpired(row, clockNow) || (card && (card.archived || card.stage === '放弃'))) return null;
+                  return (
+                    <article key={row.title} className="min-w-0 rounded-xl bg-background p-3 text-sm">
+                      <h3 className="font-medium">{row.title}</h3>
+                      <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">{row.note}</p>
+                      {row.link && <a className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline" href={row.link} target="_blank" rel="noreferrer">{row.label}<ArrowUpRight className="size-3" /></a>}
+                    </article>
+                  );
+                })}
+              </div>
+            </details>
+          ))}
+        </section>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm font-medium text-primary">此前指定的央国企核查记录</summary>
+        <section aria-labelledby="focus-employers-title" className="mt-3 rounded-[18px] border border-primary/20 bg-primary/5 p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 id="focus-employers-title" className="text-base font-semibold">指定企业核查</h2>
@@ -745,6 +780,7 @@ export default function Dashboard() {
           </div>
         </section>
 
+        </details>
         {applicationDeadlines.length > 0 ? (
           <section
             aria-label="近期网申截止"

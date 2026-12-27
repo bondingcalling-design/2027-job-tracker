@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { seedOpportunities, retiredSeedIds } from '../lib/opportunities.ts';
 import { mergeOpportunities, normalizeCompanyName } from '../lib/opportunity-state.ts';
 import { focusEmployers } from '../lib/focus-employers.ts';
+import { highlighted, followUps } from '../lib/december-review.ts';
 import { chinaToday, deadlineCountdown, getDeadlineTime, getPreferredCityNote, isDeadlineExpired, isOpportunityInScope, locationExclusions, roleDirectionExclusions, screeningReviews } from '../lib/screening.ts';
 
 // Independent fixture: a computer-related degree does not imply an R&D career preference.
@@ -489,7 +490,7 @@ test('October 19 SOE additions use verified undergraduate roles and do not inven
 
 test('recommendations exclude internet megafirms; adjacent roles require an explicit exception; private floor is 10K', () => {
   const selected = visible(initial());
-  assert.equal(selected.length, 99);
+  assert.equal(selected.length, 101);
   const internetMegafirms = /字节|美团|拼多多|腾讯|百度|阿里巴巴/;
   for (const item of selected) {
     assert.doesNotMatch(item.company, internetMegafirms);
@@ -1112,4 +1113,36 @@ test('expired pending and preparing jobs are hidden while submitted progress sta
   const yzw = screeningReviews['yzw-procurement-product-trainee-2027'];
   assert.match(yzw.relatedRoles[0].title, /智慧用工/);
   assert.match(yzw.relatedRoles[1].title, /AI 产品/);
+});
+
+test('December review keeps highlighted roles on their company cards and leads outside the shortlist', () => {
+  const all = initial();
+  const active = all.filter((item) => isOpportunityInScope(item, retiredSeedIds, '2026-12-27'));
+  assert.equal(highlighted.length, 8);
+  for (const row of [...highlighted, ...followUps]) {
+    if (row.link) assert.equal(new URL(row.link).protocol, 'https:');
+    if (row.companyId && row.link) {
+      assert.ok(screeningReviews[row.companyId].relatedRoles.some((role) => role.applyUrl === row.link));
+      assert.equal(active.filter((item) => item.id === row.companyId).length, 1);
+    }
+  }
+  for (const name of ['KPMG', '博世（中国）投资有限公司', '成都超有爱科技有限公司']) {
+    const matches = active.filter((item) => normalizeCompanyName(item.company) === normalizeCompanyName(name));
+    assert.equal(matches.length, 1);
+    assert.match(matches[0].degreeGate, /学士|本科/);
+    assert.equal(matches[0].endDate, null);
+    const old = { ...matches[0], id: 'custom-older', isCustom: true, company: name, stage: '放弃' };
+    assert.ok(!mergeOpportunities(seedOpportunities, [old], now).some((item) => item.id === matches[0].id));
+  }
+  assert.equal(active.some((item) => /亚信科技|药易购|安永|Veeva|川能智网/.test(item.company)), false);
+  const lead = followUps.find((row) => row.title.includes('药易购'));
+  assert.equal(isDeadlineExpired(lead, Date.parse('2027-01-01T00:00:00+08:00')), true);
+});
+
+test('a reported closure removes pending and preparing roles without inventing a deadline or erasing interviews', () => {
+  const job = initial().find((item) => item.id === 'shopee-insurance-core-product-2027');
+  assert.equal(job.endDate, null);
+  for (const stage of ['待投递', '准备中', '已投递', '面试']) {
+    assert.equal(isOpportunityInScope({ ...job, stage }, retiredSeedIds, '2026-12-27'), ['已投递', '面试'].includes(stage));
+  }
 });
