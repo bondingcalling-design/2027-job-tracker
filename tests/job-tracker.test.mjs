@@ -490,7 +490,7 @@ test('October 19 SOE additions use verified undergraduate roles and do not inven
 
 test('recommendations exclude internet megafirms; adjacent roles require an explicit exception; private floor is 10K', () => {
   const selected = visible(initial());
-  assert.equal(selected.length, 104);
+  assert.equal(selected.length, 105);
   const internetMegafirms = /字节|美团|拼多多|腾讯|百度|阿里巴巴/;
   for (const item of selected) {
     assert.doesNotMatch(item.company, internetMegafirms);
@@ -1135,8 +1135,36 @@ test('December review keeps highlighted roles on their company cards and leads o
     assert.ok(!mergeOpportunities(seedOpportunities, [old], now).some((item) => item.id === matches[0].id));
   }
   assert.equal(active.some((item) => /亚信科技|药易购|安永|Veeva|川能智网/.test(item.company)), false);
-  const lead = followUps.find((row) => row.title.includes('药易购'));
-  assert.equal(isDeadlineExpired(lead, Date.parse('2027-01-01T00:00:00+08:00')), true);
+  assert.ok(!followUps.some((row) => row.title.includes('药易购')));
+});
+
+test('Wilmar campus role and two Yunzhu roles retain independent links, pay, dates and employer decisions', () => {
+  const jobs = initial();
+  const wilmar = jobs.find((row) => row.id === 'wilmar-it-agent-016006');
+  assert.equal(wilmar.ownership, '外企');
+  assert.equal(wilmar.recommendation, 4);
+  assert.match(wilmar.degreeGate, /计算机/);
+  assert.match(wilmar.riskNote, /Python/);
+  assert.equal(wilmar.endDate, null);
+  assert.equal(new URL(wilmar.applyUrl).searchParams.get('postId'), '312587');
+  const old = { ...wilmar, id: 'manual-wilmar', company: '丰益（上海）信息技术有限公司', isCustom: true, stage: '放弃' };
+  assert.ok(!mergeOpportunities(seedOpportunities, [old], now).some((row) => row.id === wilmar.id));
+  const cloud = jobs.filter((row) => normalizeCompanyName(row.company) === normalizeCompanyName('云筑'));
+  assert.equal(cloud.length, 1);
+  const roles = screeningReviews[cloud[0].id].relatedRoles;
+  const urls = [cloud[0].applyUrl, cloud[0].sourceUrl, ...roles.map((role) => role.applyUrl)];
+  assert.equal(new Set(urls).size, urls.length);
+  for (const [id, date, pay] of [
+    ['218787046783713579', '2027-06-01', '13–16K/月 × 14 薪'],
+    ['228657554564058819', '2027-06-30', '11–14K/月 × 14 薪'],
+  ]) {
+    const job = roles.find((entry) => entry.applyUrl.endsWith(id));
+    assert.equal(job.compensation, pay);
+    assert.equal(job.endDate, date);
+    const lastSecond = Date.parse(date + 'T23:59:59+08:00');
+    assert.equal(isDeadlineExpired(job, lastSecond), false);
+    assert.equal(isDeadlineExpired(job, lastSecond + 1000), true);
+  }
 });
 
 test('December high-fit additions preserve existing company decisions and distinguish graduate from open-market roles', () => {

@@ -46,6 +46,24 @@ export const retiredSeedIds = [
 
 export const seedOpportunities: SeedOpportunity[] = [
   {
+    id: 'wilmar-it-agent-016006',
+    company: '丰益信息（益海嘉里）',
+    role: 'IT 储备生 · AI 解决方案（016006）',
+    tracks: ['AI应用产品', 'B端软件/平台'],
+    ownership: '外企', scale: '大厂', city: '上海',
+    applyUrl: 'https://www.hotjob.cn/wt/YihaiKerry/web/index/webPositionN300!getOnePosition?postId=312587&recruitType=1&brandCode=1&columnId=1&importPost=0',
+    sourceUrl: 'https://www.hotjob.cn/wt/YihaiKerry/web/index/campus',
+    sourceLabel: '益海嘉里校园招聘 · 搜索“IT储备生”，选上海丰益信息 016006',
+    startDate: '2026-09-09', endDate: null,
+    deadlineNote: '12月27日电脑端校招列表及单岗均在，详情可点“投递此职位”。未见官网截止日。手机端打开失败时，请用电脑端进入。',
+    recommendation: 4,
+    fitReason: '拆解智能体需求、评审方案，并跟进原型到上线的全过程。面试可用知识库组件接入举例，说明如何发现配置冲突、确认能力边界，再设计异常处理和验收步骤。',
+    riskNote: '含技术方案评审和项目排期。要求用 Cursor 或 Claude Code 辅助 Python 完成数据清洗、分析、出图和调试。建议准备一个脱敏分析样例，并确认日常编码与需求工作的占比。避开同批全栈开发岗 016009。',
+    degreeGate: '校招本科及以上，职责页明确列计算机科学、软件工程等相关专业，大三及以上在读或应届生优先。未单独限定毕业届别。',
+    verifiedAt: '2026-12-27',
+    compensation: '上海单岗薪资未公开，需确认本科月薪、薪数及正式入职时间。',
+  },
+  {
     id: 'pingan-tech-health-agent-2027',
     company: '平安科技',
     role: '产品经理（AI方向）· AI 医健部',

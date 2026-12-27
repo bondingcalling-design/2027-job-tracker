@@ -72,13 +72,6 @@ export const followUps: ReviewEntry[] = [
     label: 'BOSS 直聘',
   },
   {
-    title: '药易购 · 成都 AI 产品 / 算法策略管培生',
-    note: '金牛区，计算机或 AI 相关本科。职责是需求拆解、产品设计与迭代。锦鲤求职标注 12 月 31 日截止，待确认届别、岗位余量和成都底薪。',
-    endDate: '2026-12-31',
-    link: 'https://www.iguopin.com/job/detail?id=223279052549524142',
-    label: '国聘核对',
-  },
-  {
     title: '瑞方人力 · 成都 AI 产品经理',
     note: '表列 20–25 万/年，涉及企业智能问答和数据看板。专业写人工智能相关，未确认物联网本科、应届生资格与在招入口。',
   },

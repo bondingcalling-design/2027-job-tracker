@@ -664,15 +664,6 @@ export default function Dashboard() {
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               本批更新 2026-12-27。北京时间 {chinaToday(clockNow)}，已过期的待投递和准备中岗位自动移出看板，已投递后的进度继续保留。
             </p>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              成都先看 AI 医健产品和政企数据咨询。重庆的外企能源分析岗接受 0 年经验，属于社招，需确认毕业到岗时间。
-            </p>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              寻影成都软件产品岗先发正式 Offer，再提前实习至少两个月；北森成都软件产品岗公开区间为 14–20K/月 × 14 薪。
-            </p>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              <a className="underline underline-offset-2" href="https://thunisoft.zhiye.com/campus/detail?jobAdId=ffc4fad8-e2b0-4c0c-9e7e-a1dbcae98109" target="_blank" rel="noreferrer">华宇软件成都 AI 产品经理</a>接受本科，单岗薪资待核。
-            </p>
             <p className="mt-2 inline-flex max-w-2xl rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs leading-5 text-amber-900">
               城市边界：北京、西安不投；优先一线／新一线及沿海、南方高科技城市。多城市岗位须核对具体工作地。
             </p>
@@ -711,11 +702,6 @@ export default function Dashboard() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold">本次新增 · 四星及以上</h2>
             <div className="flex flex-wrap gap-2">
-              {['pingan-tech-health-agent-2027', 'gptdi-chengdu-data-consulting-2027', 'hitachi-energy-chongqing-r0140801'].map((id) => {
-                const item = items.find((row) => row.id === id);
-                if (!item || item.recommendation < 4 || item.archived || !isOpportunityInScope(item, retiredSeedIds, undefined, clockNow)) return null;
-                return <Button key={id} variant="outline" size="sm" onClick={() => focusOpportunity(item)}>{item.company} · {item.stage}</Button>;
-              })}
               {(['成都', '外企'] as const).map((scope) => <Button key={scope} size="sm" onClick={() => {
                 resetFilters();
                 setHighOnly(true);
@@ -727,7 +713,30 @@ export default function Dashboard() {
               }}>{scope}四星以上</Button>)}
             </div>
           </div>
-          <p className="my-2 text-xs leading-5 text-muted-foreground">点公司展开详情。快捷筛选覆盖历次记录，含四星。下方保留此前的高亮岗位和待核清单，不计入本次新增。</p>
+          <div className="mt-3 grid gap-3 lg:grid-cols-3">
+            {['yzw-procurement-product-trainee-2027', 'wilmar-it-agent-016006'].map((id) => {
+              const item = items.find((row) => row.id === id);
+              if (!item || item.archived || item.recommendation < 4 ||
+                !isOpportunityInScope(item, retiredSeedIds, undefined, clockNow)) return null;
+              const additions = id === 'wilmar-it-agent-016006'
+                ? [{ title: '上海 · IT 储备生（AI 解决方案） · 4 星', applyUrl: item.applyUrl,
+                    compensation: '薪资未公开', endDate: item.endDate, note: '智能体需求与方案评审，要求用 AI 辅助 Python 分析和调试。' }]
+                : screeningReviews[id].relatedRoles?.filter((role) => role.endDate) ?? [];
+              return additions.filter((role) => !isDeadlineExpired(role, clockNow)).map((role) => (
+                <article key={role.applyUrl} className="flex min-w-0 flex-col rounded-xl border bg-background p-3 text-sm">
+                  <button type="button" className="mb-1 text-left text-xs font-medium text-primary hover:underline" onClick={() => focusOpportunity(item)}>
+                    {item.company} · {item.stage} · 查看公司记录
+                  </button>
+                  <h3 className="font-medium">{role.title}</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">{role.compensation} · {role.endDate ? role.endDate + ' 截止' : '截止未公布'}</p>
+                  <p className="my-2 text-xs leading-5">{role.note}</p>
+                  <a className="mt-auto inline-flex items-center gap-1 self-start font-medium text-primary hover:underline"
+                    href={role.applyUrl} target="_blank" rel="noreferrer">岗位网申 <ArrowUpRight className="size-4" /></a>
+                </article>
+              ));
+            })}
+          </div>
+          <p className="my-2 text-xs leading-5 text-muted-foreground">同公司岗位分别申请，共用一条投递记录。快捷筛选覆盖历次记录，含四星。</p>
           {[
             { label: '高亮岗位逐项核查', rows: highlighted },
             { label: '外企、BOSS 与其他待核岗位', rows: followUps },
@@ -1591,7 +1600,7 @@ function ScreeningNote({ item }: { item: Opportunity }) {
   const preferredCityNote = getPreferredCityNote(item.city);
   return (
     <div className="mt-2 min-w-0 space-y-1 whitespace-normal break-words text-xs leading-5 text-muted-foreground">
-      {review.relatedRoles?.map((role) => (
+      {review.relatedRoles?.filter((role) => !isDeadlineExpired(role)).map((role) => (
         <div key={role.applyUrl}>
           <a
             className="inline-flex items-center gap-1 text-primary hover:underline"
@@ -1603,6 +1612,7 @@ function ScreeningNote({ item }: { item: Opportunity }) {
             {role.title}
             <ArrowUpRight className="size-3" />
           </a>
+          {role.endDate && <p>{role.compensation} · 国聘报名至 {role.endDate} 23:59:59（北京时间）</p>}
           <p>{role.note}</p>
         </div>
       ))}

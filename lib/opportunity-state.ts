@@ -33,6 +33,9 @@ export function normalizeCompanyName(company: string) {
     .replace(/[^a-z0-9\u3400-\u9fff]/g, '');
   // 已确认的同一招聘品牌/经营主体别名，避免用户手动记录与新种子重复；不按集团名称泛合并子公司。
   const aliases: Record<string, string> = {
+    丰益信息技术: '丰益信息',
+    丰益上海信息技术: '丰益信息',
+    益海嘉里丰益信息: '丰益信息',
     平安科技ai医健部: '平安科技',
     广东电信规划设计院: '广东省电信规划设计院',
     hitachienergychongqingtransformercompanyltd: '重庆日立能源变压器',

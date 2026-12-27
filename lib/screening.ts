@@ -8,7 +8,7 @@ export type ScreeningReview = {
   exceptionReason?: string;
   stoppedAsOf?: string;
   // Also track a different opening on the same employer card.
-  relatedRoles?: { title: string; applyUrl: string; note: string }[];
+  relatedRoles?: { title: string; applyUrl: string; note: string; endDate?: string; compensation?: string }[];
 };
 
 // 城市边界独立于岗位质量：不去北京、西安；其他小城市若没有明确的目标城市工作地，先不占待投递列表。
@@ -79,6 +79,11 @@ const exclusions: [string, string[]][] = [
 ];
 
 export const screeningReviews: Record<string, ScreeningReview> = {
+  'wilmar-it-agent-016006': {
+    eligible: true, salaryKind: '未公开',
+    reason: '上海丰益信息的校招智能体应用方向，计算机相关本科可报。重点是需求拆解、方案评审与原型验证，另有 AI 辅助数据分析要求。',
+    exceptionReason: '含方案落地和排期，面试前确认技术工作占比、薪资和加班安排。未确认高福利。',
+  },
   'pingan-tech-health-agent-2027': {
     eligible: true, salaryKind: '未公开',
     reason: '官网明确招收 2027 届本科，工作地包括成都。知识库、工具调用、交互和评测与 AI 产品经历匹配。',
@@ -484,7 +489,7 @@ export const screeningReviews: Record<string, ScreeningReview> = {
   },
   'yzw-procurement-product-trainee-2027': {
     eligible: true,
-    reason: '成都云筑的供采平台、智慧用工与 AI 产品岗均为 B 端产品方向。',
+    reason: '成都云筑的供采、智慧用工和 AI 产品岗均为企业软件方向。新增两个独立运营岗，共用公司进度。',
     relatedRoles: [
       {
         title: '成都 · 产品经理管培生（智慧用工，2027 届） · 4 星',
@@ -495,6 +500,18 @@ export const screeningReviews: Record<string, ScreeningReview> = {
         title: '成都 · AI 产品经理管培生（2027 届） · 5 星',
         applyUrl: 'https://www.iguopin.com/job/detail?id=218787457573847360',
         note: '12月27日国聘可申请。计算机、软件工程、信息管理等本科优先。重点讲多角色业务需求、知识库问答、提示词优化与采纳率评估。岗位汇总表列 18–23 万/年，校招宝参考 13–16K × 14 薪，标注 2027年6月1日截止。具体时刻及定薪以国聘和招聘方为准。',
+      },
+      {
+        title: '成都 · AI 产品运营管培生 · 4 星',
+        applyUrl: 'https://www.iguopin.com/job/detail?id=218787046783713579',
+        endDate: '2027-06-01', compensation: '13–16K/月 × 14 薪',
+        note: '武侯区，应届本科，计算机类优先，偏好企业软件或 AI 实习。跟踪模型调用量、功能使用率和服务成功率，分析用户卡点并推动迭代。可用知识库检索异常讲如何区分产品问题与模型问题。也要跟进线上故障。',
+      },
+      {
+        title: '成都 · 体验运营管培生（2027 届） · 4 星',
+        applyUrl: 'https://www.iguopin.com/job/detail?id=228657554564058819',
+        endDate: '2027-06-30', compensation: '11–14K/月 × 14 薪',
+        note: '武侯区，2027 届本科，计算机类优先。调研企业用户、设计体验指标、评估上线风险并分析客户反馈。可用交易数据缺失追踪举例，说明如何从用户反馈提炼问题并验证改进。兼顾自助服务平台运营。',
       },
     ],
     salaryKind: '未公开',
